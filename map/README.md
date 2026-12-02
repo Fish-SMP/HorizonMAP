@@ -1,4 +1,7 @@
 # Map image
 
-Place the exported world overview image here as `overview.png`.
-The image must cover X=-5000..5000 and Z=-8207..1793, with +X right and +Z down.
+The site loads map/overview.png.
+
+The overview is a 10,000 × 10,000 PNG aligned to X=-5000..5000 and Z=-8207..1793. It is assembled from the color half of BlueMap LOD-1 PNG tiles. The lower half of each BlueMap PNG stores height/light metadata and is not part of the visible map.
+
+Only terrain present in the BlueMap export appears. Blank areas mean no rendered terrain tile was present in that export.
