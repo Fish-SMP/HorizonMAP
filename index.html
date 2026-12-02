@@ -1,40 +1,108 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111713">
-<meta name="description" content="Интерактивная 3D-карта мира HORIZON SMP.">
-<title>HORIZON SMP — World Map</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101712">
+<meta name="description" content="Собственная интерактивная карта мира HORIZON SMP.">
+<title>HORIZON SMP — HorizonMAP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b100d;--panel:#141c17;--panel2:#1a241d;--line:#2b3a30;--gold:#d8b66a;--text:#e9eee8;--muted:#91a096;--green:#8eaa8e}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
-.app{height:100%;display:grid;grid-template-rows:64px 1fr 30px;background:radial-gradient(ellipse at 50% 40%,#1b2b20 0,#101811 55%,#0b100d 100%)}
-.top{display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line);background:#101712ed;z-index:2}
-.brand{display:flex;align-items:center;gap:12px}.sigil{width:36px;height:36px;border:1px solid #806c3d;border-radius:10px;display:grid;place-items:center;color:var(--gold);font-size:20px;background:#d8b66a12}.name{font-weight:800;letter-spacing:.17em;font-size:12px}.tag{color:var(--muted);font-size:10px;letter-spacing:.08em}
-.right{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:12px}.live{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#c9a75e;box-shadow:0 0 10px #c9a75e}
-.main{position:relative;display:grid;place-items:center;overflow:hidden}
-.grid{position:absolute;inset:0;background-image:linear-gradient(#9fb69a0b 1px,transparent 1px),linear-gradient(90deg,#9fb69a0b 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 5%,transparent 78%)}
-.contours{position:absolute;inset:0;width:100%;height:100%;opacity:.24}
-.center{position:relative;width:min(590px,calc(100% - 36px));padding:42px;border:1px solid #344538;border-radius:18px;background:linear-gradient(145deg,#17221beF,#101712f5);box-shadow:0 30px 100px #0009;text-align:center}
-.kicker{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-h1{font-size:clamp(28px,5vw,43px);line-height:1.05;letter-spacing:-.045em;margin:14px 0 12px}
-.desc{max-width:440px;margin:0 auto;color:#aab8ad;font-size:14px}
-.rule{height:1px;background:linear-gradient(90deg,transparent,#455745,transparent);margin:26px 0}
-.state{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #655333;border-radius:999px;background:#d8b66a12;color:#e3c986;font-size:11px;font-weight:650;letter-spacing:.04em}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
-a{color:inherit;text-decoration:none}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid #455448;border-radius:9px;color:#d9e2d9;font-size:12px;font-weight:650;background:#ffffff06;transition:.18s}.btn:hover{border-color:var(--gold);background:#d8b66a12}
-.note{margin-top:22px;color:#728176;font-size:11px}
-.bottom{display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-top:1px solid var(--line);color:#718076;font-size:9px;letter-spacing:.12em}
-@media(max-width:600px){.top{padding:0 14px}.right .tag{display:none}.center{padding:30px 20px}.bottom{font-size:8px}}
+:root{color-scheme:dark;--bg:#0b100d;--panel:#111a14;--panel2:#17221a;--line:#2b3a30;--gold:#d8b66a;--text:#e9eee8;--muted:#91a096;--green:#91ad91}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif;overflow:hidden}
+.app{height:100%;display:grid;grid-template-rows:62px minmax(0,1fr) 28px}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);background:#101712;z-index:3}
+.brand{display:flex;align-items:center;gap:11px}.sigil{width:34px;height:34px;border:1px solid #806c3d;border-radius:9px;display:grid;place-items:center;color:var(--gold);font-size:20px;background:#d8b66a12}.name{font-weight:800;letter-spacing:.16em;font-size:12px}.tag{color:var(--muted);font-size:9px;letter-spacing:.1em;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:15px;color:var(--muted);font-size:11px}.status{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#c9a75e;box-shadow:0 0 9px #c9a75e}
+.workspace{min-height:0;display:grid;grid-template-columns:260px minmax(0,1fr)}
+aside{background:#101712;border-right:1px solid var(--line);padding:19px 16px;display:flex;flex-direction:column;gap:18px;z-index:2}
+.section-label{font-size:9px;letter-spacing:.16em;color:#738176;font-weight:700;margin-bottom:8px}
+.world-title{font-size:16px;font-weight:700}.world-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.stat{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #263329;font-size:11px}.stat span:first-child{color:var(--muted)}.stat strong{font-weight:600;text-align:right}
+.control-row{display:flex;gap:7px}.control{height:34px;min-width:36px;border:1px solid #354438;border-radius:7px;background:#18231b;color:#dce5dc;font:600 12px Inter;cursor:pointer}.control:hover{border-color:var(--gold);color:var(--gold)}.control.wide{flex:1}
+.hint{font-size:10px;line-height:1.55;color:#78877b}
+.legend{display:flex;align-items:center;gap:8px;font-size:10px;color:#aab7ac}.legend-mark{width:10px;height:10px;border:1px solid var(--gold);background:#d8b66a22}
+.map-wrap{position:relative;min-width:0;min-height:0;overflow:hidden;background:#0d1510}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#map.dragging{cursor:grabbing}
+.map-tools{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;gap:6px}.map-tools .control{width:36px;height:36px;background:#111aeeeF;backdrop-filter:blur(8px)}
+.map-badge{position:absolute;left:15px;top:14px;padding:8px 11px;border:1px solid #354438;border-radius:7px;background:#101912e8;color:#c5d0c6;font-size:10px;letter-spacing:.06em;pointer-events:none}
+.map-coords{position:absolute;left:15px;bottom:14px;padding:7px 10px;border:1px solid #354438;border-radius:7px;background:#101912e8;color:#b9c5bb;font-size:10px;font-variant-numeric:tabular-nums;pointer-events:none}
+.empty-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:330px;width:calc(100% - 36px);text-align:center;padding:22px;border:1px solid #354438;border-radius:12px;background:#101912e9;box-shadow:0 18px 60px #0008;pointer-events:none}
+.empty-note strong{display:block;color:#e5c77e;font-size:11px;letter-spacing:.12em;margin-bottom:8px}.empty-note span{display:block;color:#9eaca1;font-size:11px;line-height:1.6}
+footer{display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-top:1px solid var(--line);color:#718076;font-size:9px;letter-spacing:.1em;background:#101712}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}aside{display:none}.header-right .tag{display:none}.app{grid-template-rows:56px minmax(0,1fr) 26px}header{padding:0 12px}.map-tools{top:10px;right:10px}.map-badge{top:10px;left:10px}}
 </style>
 </head>
-<body><div class="app">
-<header class="top"><div class="brand"><div class="sigil">⌖</div><div><div class="name">HORIZON SMP</div><div class="tag">ВАШ МИР. ВАША ЦИВИЛИЗАЦИЯ.</div></div></div><div class="right"><span class="live"><i class="dot"></i> WORLD MAP</span><span class="tag">10 000 × 10 000</span></div></header>
-<main class="main"><div class="grid"></div>
-<svg class="contours" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#8da58e" stroke-width="1.2">
-<path d="M-50 180C130 30 250 280 410 150S700 30 850 180s230 80 410-40"/><path d="M-60 210C120 60 260 310 420 180S710 60 860 210s230 80 420-40"/><path d="M-70 240C110 90 270 340 430 210S720 90 870 240s230 80 430-40"/><path d="M-80 270C100 120 280 370 440 240S730 120 880 270s230 80 440-40"/>
-<path d="M50 850C170 650 280 710 390 570s210-180 330-60 210 180 350 40 170-90 220-150"/><path d="M20 880C140 680 250 740 360 600s210-180 330-60 210 180 350 40 170-90 220-150"/><path d="M-10 910C110 710 220 770 330 630s210-180 330-60 210 180 350 40 170-90 220-150"/>
-<path d="M330 -30c-80 140 70 180 20 310s-130 190-50 300 180 140 100 270"/><path d="M360 -30c-80 140 70 180 20 310s-130 190-50 300 180 140 100 270"/><path d="M390 -30c-80 140 70 180 20 310s-130 190-50 300 180 140 100 270"/>
-</svg>
-<section class="center"><div class="kicker">Interactive world atlas</div><h1>Мир HORIZON<br>с высоты птичьего полёта</h1><p class="desc">Исследуй земли, рельеф и постройки нашего мира на единой интерактивной 3D-карте. Граница мира: радиус 5 000 блоков, центр X 0 / Z −3 207. Сейчас ожидается экспорт данных BlueMap с игрового сервера.</p><div class="rule"></div><div class="state"><span class="dot"></span> ОЖИДАЕТСЯ ПЕРВАЯ ЗАГРУЗКА МИРА</div><div class="actions"><a class="btn" href="https://github.com/Fish-SMP/HorizonMAP" target="_blank" rel="noopener">Репозиторий проекта ↗</a></div><p class="note">Карта появится здесь после загрузки файлов BlueMap с игрового сервера.</p></section>
-</main><footer class="bottom"><span>HORIZON SMP · WORLD MAP</span><span>WORLD BORDER · Ø 10K · CENTER 0, -3207</span></footer>
-</div></body></html>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="sigil">⌖</div><div><div class="name">HORIZON SMP</div><div class="tag">ВАШ МИР. ВАША ЦИВИЛИЗАЦИЯ.</div></div></div>
+ <div class="header-right"><span class="status"><i class="dot"></i><span id="status">КАРТА НЕ ЗАГРУЖЕНА</span></span><span class="tag">HORIZONMAP</span></div>
+</header>
+<div class="workspace">
+<aside>
+ <section><div class="section-label">ТЕКУЩИЙ МИР</div><div class="world-title">Обычный мир</div><div class="world-sub">Overworld · HORIZON SMP</div></section>
+ <section><div class="section-label">ГРАНИЦЫ МИРА</div>
+  <div class="stat"><span>Форма</span><strong>Квадрат</strong></div>
+  <div class="stat"><span>Размер</span><strong>10 000 × 10 000</strong></div>
+  <div class="stat"><span>Центр X</span><strong>0</strong></div>
+  <div class="stat"><span>Центр Z</span><strong>−3 207</strong></div>
+  <div class="stat"><span>X</span><strong>−5 000 … 5 000</strong></div>
+  <div class="stat"><span>Z</span><strong>−8 207 … 1 793</strong></div>
+ </section>
+ <section><div class="section-label">УПРАВЛЕНИЕ</div><div class="control-row"><button class="control" id="minus" aria-label="Уменьшить">−</button><button class="control" id="plus" aria-label="Увеличить">+</button><button class="control wide" id="reset">Сбросить вид</button></div><p class="hint">Перетаскивай карту мышью. Используй колесо для масштабирования. Координаты курсора отображаются внизу карты.</p></section>
+ <section><div class="section-label">ОБОЗНАЧЕНИЯ</div><div class="legend"><i class="legend-mark"></i> Граница мира</div></section>
+ <div style="margin-top:auto" class="hint">HorizonMAP — независимый интерфейс карты. Данные мира подключаются отдельно от веб-интерфейса BlueMap.</div>
+</aside>
+<main class="map-wrap">
+ <canvas id="map" aria-label="Интерактивная карта мира Minecraft"></canvas>
+ <div class="map-badge">OVERWORLD&nbsp; / &nbsp;X 0&nbsp; Z −3207</div>
+ <div class="map-coords" id="coords">X: — &nbsp; Z: —</div>
+ <div class="map-tools"><button class="control" id="plus2" aria-label="Увеличить">+</button><button class="control" id="minus2" aria-label="Уменьшить">−</button><button class="control" id="home" aria-label="К центру">⌖</button></div>
+ <div class="empty-note" id="empty"><strong>ОЖИДАЕТСЯ ЗАГРУЗКА КАРТЫ</strong><span>Интерфейс готов. Для отображения рельефа добавь подготовленное изображение мира в <b>map/overview.png</b>. Исходные данные BlueMap ещё не экспортированы в формат этой карты.</span></div>
+</main>
+</div>
+<footer><span>HORIZON SMP · WORLD MAP</span><span>SQUARE BORDER · 10K × 10K · CENTER 0, −3207</span></footer>
+</div>
+<script>
+(()=>{
+const canvas=document.getElementById('map'),ctx=canvas.getContext('2d'),wrap=canvas.parentElement;
+const W=10000,MIN_X=-5000,MAX_X=5000,MIN_Z=-8207,MAX_Z=1793,CX=0,CZ=-3207;
+let width=0,height=0,scale=0,viewX=CX,viewZ=CZ,drag=null,mouse=null,image=null;
+const status=document.getElementById('status'),empty=document.getElementById('empty');
+function resize(){const r=wrap.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);width=r.width;height=r.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(!scale)scale=Math.min(width,height)*.000075;draw()}
+function worldToScreen(x,z){return{x:width/2+(x-viewX)*scale,y:height/2+(z-viewZ)*scale}}
+function screenToWorld(x,y){return{x:viewX+(x-width/2)/scale,z:viewZ+(y-height/2)/scale}}
+function draw(){
+ ctx.clearRect(0,0,width,height);ctx.fillStyle='#0d1510';ctx.fillRect(0,0,width,height);
+ const step=1000, left=screenToWorld(0,0).x,right=screenToWorld(width,0).x,top=screenToWorld(0,0).z,bottom=screenToWorld(0,height).z;
+ ctx.save();ctx.beginPath();const a=worldToScreen(MIN_X,MIN_Z),b=worldToScreen(MAX_X,MAX_Z);ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.clip();
+ if(image&&image.complete&&image.naturalWidth){ctx.imageSmoothingEnabled=true;ctx.drawImage(image,a.x,a.y,b.x-a.x,b.y-a.y)}
+ ctx.strokeStyle='#a5b99c16';ctx.lineWidth=1;
+ for(let x=Math.ceil(left/step)*step;x<=right;x+=step){const p=worldToScreen(x,0);ctx.beginPath();ctx.moveTo(p.x,0);ctx.lineTo(p.x,height);ctx.stroke()}
+ for(let z=Math.ceil(top/step)*step;z<=bottom;z+=step){const p=worldToScreen(0,z);ctx.beginPath();ctx.moveTo(0,p.y);ctx.lineTo(width,p.y);ctx.stroke()}
+ ctx.restore();
+ const p1=worldToScreen(MIN_X,MIN_Z),p2=worldToScreen(MAX_X,MAX_Z);
+ ctx.strokeStyle='#d8b66a';ctx.lineWidth=2;ctx.setLineDash([8,5]);ctx.strokeRect(p1.x,p1.y,p2.x-p1.x,p2.y-p1.y);ctx.setLineDash([]);
+ const c=worldToScreen(CX,CZ);ctx.strokeStyle='#d8b66a88';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(c.x-10,c.y);ctx.lineTo(c.x+10,c.y);ctx.moveTo(c.x,c.y-10);ctx.lineTo(c.x,c.y+10);ctx.stroke();
+ ctx.fillStyle='#d9c184';ctx.font='10px Inter, sans-serif';ctx.fillText('0, −3207',c.x+12,c.y-10);
+ if(mouse){const m=worldToScreen(mouse.x,mouse.z);ctx.fillStyle='#d8b66a';ctx.beginPath();ctx.arc(m.x,m.y,3,0,Math.PI*2);ctx.fill()}
+}
+function zoom(f,x=width/2,y=height/2){const before=screenToWorld(x,y);scale=Math.max(.012,Math.min(2,scale*f));const after=screenToWorld(x,y);viewX+=before.x-after.x;viewZ+=before.z-after.z;draw()}
+function reset(){viewX=CX;viewZ=CZ;scale=Math.min(width,height)*.000075;draw()}
+function pointer(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);drag={...pointer(e),vx:viewX,vz:viewZ};canvas.classList.add('dragging')});
+canvas.addEventListener('pointermove',e=>{const p=pointer(e);mouse=screenToWorld(p.x,p.y);document.getElementById('coords').textContent='X: '+Math.round(mouse.x).toLocaleString('ru-RU')+'   Z: '+Math.round(mouse.z).toLocaleString('ru-RU');if(drag){viewX=drag.vx-(p.x-drag.x)/scale;viewZ=drag.vz-(p.y-drag.y)/scale}draw()});
+function endDrag(){drag=null;canvas.classList.remove('dragging')}canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);canvas.addEventListener('pointerleave',()=>{if(!drag){mouse=null;draw()}});
+canvas.addEventListener('wheel',e=>{e.preventDefault();const p=pointer(e);zoom(e.deltaY<0?1.18:1/1.18,p.x,p.y)},{passive:false});
+document.getElementById('plus').onclick=document.getElementById('plus2').onclick=()=>zoom(1.25);
+document.getElementById('minus').onclick=document.getElementById('minus2').onclick=()=>zoom(1/1.25);
+document.getElementById('reset').onclick=document.getElementById('home').onclick=reset;
+new ResizeObserver(resize).observe(wrap);
+image=new Image();image.onload=()=>{empty.hidden=true;status.textContent='КАРТА ЗАГРУЖЕНА';draw()};image.onerror=()=>{status.textContent='ОЖИДАЕТСЯ ЭКСПОРТ';empty.hidden=false};image.src='./map/overview.png';
+resize();
+})();
+</script>
+</body></html>
